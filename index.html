@@ -1,264 +1,257 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="雑誌カウント">
-<meta name="theme-color" content="#2563eb">
-<title>雑誌カウント</title>
-<link rel="manifest" href="manifest.json">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
-  --mono:"SF Mono","Menlo",monospace;
-  --blue:#2563eb;--red:#dc2626;--slate:#334155;--gray:#64748b;--light:#94a3b8;
-  --bg:#f8fafc;--white:#fff;--border:#e2e8f0;--border-light:#f1f5f9;
-}
-body{font-family:var(--font);background:var(--bg);-webkit-text-size-adjust:100%}
-input{font-family:var(--mono);font-size:16px;-webkit-appearance:none;appearance:none;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:border-color .15s}
-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-button{font-family:var(--font);-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;border:none}
-@keyframes spin{to{transform:rotate(360deg)}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="雑誌カウント">
+    <meta name="theme-color" content="#2563eb">
+    <title>雑誌カウント</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --font:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+            --mono:"SF Mono","Menlo",monospace;
+            --blue:#2563eb;--red:#dc2626;--slate:#334155;--gray:#64748b;--light:#94a3b8;
+            --bg:#f8fafc;--white:#fff;--border:#e2e8f0;--border-light:#f1f5f9;
+        }
+        body{font-family:var(--font);background:var(--bg);-webkit-text-size-adjust:100%}
+        input{font-family:var(--mono);font-size:16px;-webkit-appearance:none;appearance:none;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:border-color .15s}
+        input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+        button{font-family:var(--font);-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;border:none}
+        @keyframes spin{to{transform:rotate(360deg)}}
 
-.container{max-width:640px;margin:0 auto;padding:0 16px 40px}
-.header{padding:20px 0 16px;border-bottom:1px solid var(–border);margin-bottom:16px}
-.header-inner{display:flex;justify-content:space-between;align-items:center}
-.header-left{display:flex;align-items:center;gap:10px}
-.icon-circle{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:22px}
-.title{font-size:20px;font-weight:700;color:#0f172a;letter-spacing:-.5px}
-.subtitle{font-size:12px;color:var(–light);margin-top:2px}
+        .container{max-width:640px;margin:0 auto;padding:0 16px 40px}
+        .header{padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:16px}
+        .header-inner{display:flex;justify-content:space-between;align-items:center}
+        .header-left{display:flex;align-items:center;gap:10px}
+        .icon-circle{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:22px}
+        .title{font-size:20px;font-weight:700;color:#0f172a;letter-spacing:-.5px}
+        .subtitle{font-size:12px;color:var(--light);margin-top:2px}
 
-.clear-btn{font-size:13px;padding:10px 18px;border-radius:8px;border:1px solid #fecaca;background:var(–white);color:var(–red);font-weight:600;min-height:44px}
-.clear-confirm{display:flex;gap:6px;align-items:center}
-.clear-confirm span{font-size:12px;color:var(–red);font-weight:600}
-.clear-yes{font-size:13px;padding:10px 18px;border-radius:8px;background:var(–red);color:#fff;font-weight:600;min-height:44px;border:1px solid var(–red)}
-.clear-back{font-size:13px;padding:10px 18px;border-radius:8px;background:var(–white);color:var(–gray);font-weight:600;min-height:44px;border:1px solid var(–border)}
+        .clear-btn{font-size:13px;padding:10px 18px;border-radius:8px;border:1px solid #fecaca;background:var(--white);color:var(--red);font-weight:600;min-height:44px}
+        .clear-confirm{display:flex;gap:6px;align-items:center}
+        .clear-confirm span{font-size:12px;color:var(--red);font-weight:600}
+        .clear-yes{font-size:13px;padding:10px 18px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;min-height:44px;border:1px solid var(--red)}
+        .clear-back{font-size:13px;padding:10px 18px;border-radius:8px;background:var(--white);color:var(--gray);font-weight:600;min-height:44px;border:1px solid var(--border)}
 
-.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
-.card{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.card-total{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
-.card-default{background:var(–white);border:1px solid var(–border)}
-.card-label{font-size:11px;opacity:.8;font-weight:500}
-.card-value{font-size:20px;font-weight:700;font-family:var(–mono)}
-.card-value-dark{font-size:20px;font-weight:700;color:#0f172a;font-family:var(–mono)}
+        .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+        .card{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+        .card-total{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
+        .card-default{background:var(--white);border:1px solid var(--border)}
+        .card-label{font-size:11px;opacity:.8;font-weight:500}
+        .card-value{font-size:20px;font-weight:700;font-family:var(--mono)}
+        .card-value-dark{font-size:20px;font-weight:700;color:#0f172a;font-family:var(--mono)}
 
-.input-section{background:var(–white);border-radius:12px;padding:16px;border:1px solid var(–border);margin-bottom:16px}
-.input-row{display:flex;gap:10px;align-items:flex-end}
-.input-group{flex:1;display:flex;flex-direction:column;gap:4px}
-.input-label{font-size:11px;font-weight:600;color:var(–gray);letter-spacing:.3px}
-.input-wrap{position:relative;display:flex;align-items:center}
-.input-prefix{position:absolute;left:12px;color:var(–light);font-size:14px;font-weight:500;pointer-events:none}
-.input-price{padding:10px 12px 10px 28px;width:100%}
-.input-qty{padding:10px 14px;width:100%}
-.add-btn{padding:10px 24px;border-radius:8px;background:var(–blue);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;min-height:44px;transition:opacity .15s}
-.add-btn:disabled{opacity:.4;cursor:not-allowed}
+        .input-section{background:var(--white);border-radius:12px;padding:16px;border:1px solid var(--border);margin-bottom:16px}
+        .input-row{display:flex;gap:10px;align-items:flex-end}
+        .input-group{flex:1;display:flex;flex-direction:column;gap:4px}
+        .input-label{font-size:11px;font-weight:600;color:var(--gray);letter-spacing:.3px}
+        .input-wrap{position:relative;display:flex;align-items:center}
+        .input-prefix{position:absolute;left:12px;color:var(--light);font-size:14px;font-weight:500;pointer-events:none}
+        .input-price{padding:10px 12px 10px 28px;width:100%}
+        .input-qty{padding:10px 14px;width:100%}
+        .add-btn{padding:10px 24px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;min-height:44px;transition:opacity .15s}
+        .add-btn:disabled{opacity:.4;cursor:not-allowed}
 
-.empty{text-align:center;padding:48px 16px;background:var(–white);border-radius:12px;border:1px dashed var(–border)}
-.empty-icon{font-size:40px;margin-bottom:12px}
-.empty-text{color:var(–light);font-size:15px}
+        .empty{text-align:center;padding:48px 16px;background:var(--white);border-radius:12px;border:1px dashed var(--border)}
+        .empty-icon{font-size:40px;margin-bottom:12px}
+        .empty-text{color:var(--light);font-size:15px}
 
-.table-wrap{background:var(–white);border-radius:12px;border:1px solid var(–border);overflow:hidden}
-table{width:100%;border-collapse:collapse}
-th{padding:10px 14px;font-size:11px;font-weight:600;color:var(–gray);text-align:left;border-bottom:2px solid var(–border);background:var(–bg);letter-spacing:.3px}
-th.sortable{cursor:pointer;user-select:none;-webkit-user-select:none}
-th.disabled{cursor:default;opacity:.5}
-td{padding:10px 14px;font-size:14px;border-bottom:1px solid var(–border-light);color:var(–slate)}
-.mono{font-family:var(–mono)}
-.right{text-align:right}
-.center{text-align:center}
-.muted{color:var(–light)}
-.bold{font-weight:600}
-.total-value{font-weight:700;color:var(–blue);font-size:16px}
+        .table-wrap{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+        table{width:100%;border-collapse:collapse}
+        th{padding:10px 14px;font-size:11px;font-weight:600;color:var(--gray);text-align:left;border-bottom:2px solid var(--border);background:var(--bg);letter-spacing:.3px}
+        th.sortable{cursor:pointer;user-select:none;-webkit-user-select:none}
+        th.disabled{cursor:default;opacity:.5}
+        td{padding:10px 14px;font-size:14px;border-bottom:1px solid var(--border-light);color:var(--slate)}
+        .mono{font-family:var(--mono)}
+        .right{text-align:right}
+        .center{text-align:center}
+        .muted{color:var(--light)}
+        .bold{font-weight:600}
+        .total-value{font-weight:700;color:var(--blue);font-size:16px}
 
-.edit-input{width:100px;padding:6px 8px;border-radius:6px;border:2px solid var(–blue);font-size:16px;font-family:var(–mono);text-align:right}
-.edit-input-sm{width:70px}
+        .edit-input{width:100px;padding:6px 8px;border-radius:6px;border:2px solid var(--blue);font-size:16px;font-family:var(--mono);text-align:right}
+        .edit-input-sm{width:70px}
 
-.act-btn{padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;transition:transform .1s}
-.act-btn:active{transform:scale(.95)}
-.act-edit{background:#e0f2fe;color:var(–blue)}
-.act-save{background:#dcfce7;color:#16a34a}
-.act-cancel{background:#fee2e2;color:var(–red)}
-.act-delete{background:#fee2e2;color:var(–red)}
-.act-delete-confirm{background:var(–red);color:#fff}
-.act-back{background:#f1f5f9;color:var(–gray)}
-.ml-6{margin-left:6px}
-.ml-4{margin-left:4px}
+        .act-btn{padding:4px 10px;border-radius:6px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;transition:transform .1s}
+        .act-btn:active{transform:scale(.95)}
+        .act-edit{background:#e0f2fe;color:var(--blue)}
+        .act-save{background:#dcfce7;color:#16a34a}
+        .act-cancel{background:#fee2e2;color:var(--red)}
+        .act-delete{background:#fee2e2;color:var(--red)}
+        .act-delete-confirm{background:var(--red);color:#fff}
+        .act-back{background:#f1f5f9;color:var(--gray)}
+        .ml-6{margin-left:6px}
+        .ml-4{margin-left:4px}
 
-tr.even{background:var(–white)}
-tr.odd{background:#fafbfc}
-tfoot tr{background:var(–bg)}
-</style>
-
+        tr.even{background:var(--white)}
+        tr.odd{background:#fafbfc}
+        tfoot tr{background:var(--bg)}
+    </style>
 </head>
 <body>
-<div id="root"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>
-"use strict";
-const {useState,useEffect,useCallback,useMemo}=React;
-const h=React.createElement;
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+    <script>
+        "use strict";
+        const { useState, useEffect, useCallback, useMemo } = React;
+        const h = React.createElement;
 
-/* Storage */
-const SK=“magazine-inventory”;
-const Storage={
-load(){try{const r=localStorage.getItem(SK);if(!r)return[];const p=JSON.parse(r);return Array.isArray(p)?p:[]}catch{return[]}},
-save(d){try{localStorage.setItem(SK,JSON.stringify(d))}catch(e){console.error(e)}}
-};
+        /* Storage */
+        const SK = "magazine-inventory";
+        const Storage = {
+            load() { try { const r = localStorage.getItem(SK); if (!r) return []; const p = JSON.parse(r); return Array.isArray(p) ? p : [] } catch { return [] } },
+            save(d) { try { localStorage.setItem(SK, JSON.stringify(d)) } catch (e) { console.error(e) } }
+        };
 
-/* Utils */
-const genId=()=>typeof crypto!==“undefined”&&typeof crypto.randomUUID===“function”?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-const yenFmt=new Intl.NumberFormat(“ja-JP”,{style:“currency”,currency:“JPY”,maximumFractionDigits:0});
-const yen=n=>yenFmt.format(n);
-const cmpNum=(a,b)=>(Number(a)||0)-(Number(b)||0);
-const strip=v=>v.replace(/[^0-9]/g,””);
+        /* Utils */
+        const genId = () => typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+        const yenFmt = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY", maximumFractionDigits: 0 });
+        const yen = n => yenFmt.format(n);
+        const cmpNum = (a, b) => (Number(a) || 0) - (Number(b) || 0);
+        const strip = v => v.replace(/[^0-9]/g, "");
 
-function App(){
-const[records,setRecords]=useState([]);
-const[loading,setLoading]=useState(true);
-const[price,setPrice]=useState(””);
-const[qty,setQty]=useState(””);
-const[editingId,setEditingId]=useState(null);
-const[editPrice,setEditPrice]=useState(””);
-const[editQty,setEditQty]=useState(””);
-const[sortField,setSortField]=useState(“createdAt”);
-const[sortDir,setSortDir]=useState(“asc”);
-const[confirmDeleteId,setConfirmDeleteId]=useState(null);
-const[showClearConfirm,setShowClearConfirm]=useState(false);
+        function App() {
+            const [records, setRecords] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [price, setPrice] = useState("");
+            const [qty, setQty] = useState("");
+            const [editingId, setEditingId] = useState(null);
+            const [editPrice, setEditPrice] = useState("");
+            const [editQty, setEditQty] = useState("");
+            const [sortField, setSortField] = useState("createdAt");
+            const [sortDir, setSortDir] = useState("asc");
+            const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+            const [showClearConfirm, setShowClearConfirm] = useState(false);
 
-useEffect(()=>{setRecords(Storage.load());setLoading(false)},[]);
+            useEffect(() => { setRecords(Storage.load()); setLoading(false) }, []);
 
-const persist=useCallback(updater=>{
-setRecords(prev=>{const next=typeof updater===“function”?updater(prev):updater;Storage.save(next);return next})
-},[]);
+            const persist = useCallback(updater => {
+                setRecords(prev => { const next = typeof updater === "function" ? updater(prev) : updater; Storage.save(next); return next })
+            }, []);
 
-const handleAdd=useCallback(()=>{
-const p=parseInt(price,10),q=parseInt(qty,10);
-if(!p||p<=0||!q||q<=0)return;
-persist(prev=>[…prev,{id:genId(),price:p,qty:q,createdAt:Date.now()}]);
-setPrice(””);setQty(””)
-},[price,qty,persist]);
+            const handleAdd = useCallback(() => {
+                const p = parseInt(price, 10), q = parseInt(qty, 10);
+                if (!p || p <= 0 || !q || q <= 0) return;
+                persist(prev => [...prev, { id: genId(), price: p, qty: q, createdAt: Date.now() }]);
+                setPrice(""); setQty("")
+            }, [price, qty, persist]);
 
-const startEdit=useCallback(r=>{setEditingId(r.id);setEditPrice(String(r.price));setEditQty(String(r.qty));setConfirmDeleteId(null)},[]);
-const cancelEdit=useCallback(()=>setEditingId(null),[]);
-const saveEdit=useCallback(id=>{
-const p=parseInt(editPrice,10),q=parseInt(editQty,10);
-if(!p||p<=0||!q||q<=0)return;
-persist(prev=>prev.map(r=>r.id===id?{…r,price:p,qty:q}:r));setEditingId(null)
-},[editPrice,editQty,persist]);
+            const startEdit = useCallback(r => { setEditingId(r.id); setEditPrice(String(r.price)); setEditQty(String(r.qty)); setConfirmDeleteId(null) }, []);
+            const cancelEdit = useCallback(() => setEditingId(null), []);
+            const saveEdit = useCallback(id => {
+                const p = parseInt(editPrice, 10), q = parseInt(editQty, 10);
+                if (!p || p <= 0 || !q || q <= 0) return;
+                persist(prev => prev.map(r => r.id === id ? { ...r, price: p, qty: q } : r)); setEditingId(null)
+            }, [editPrice, editQty, persist]);
 
-const handleDelete=useCallback(id=>{persist(prev=>prev.filter(r=>r.id!==id));setConfirmDeleteId(null)},[persist]);
-const handleClearAll=useCallback(()=>{persist([]);setShowClearConfirm(false);setEditingId(null);setConfirmDeleteId(null)},[persist]);
+            const handleDelete = useCallback(id => { persist(prev => prev.filter(r => r.id !== id)); setConfirmDeleteId(null) }, [persist]);
+            const handleClearAll = useCallback(() => { persist([]); setShowClearConfirm(false); setEditingId(null); setConfirmDeleteId(null) }, [persist]);
 
-const isEditing=editingId!==null;
-const toggleSort=useCallback(f=>{
-if(isEditing)return;
-setSortField(prev=>{if(prev===f){setSortDir(d=>d===“asc”?“desc”:“asc”);return prev}setSortDir(“asc”);return f})
-},[isEditing]);
-const sIcon=f=>sortField!==f?“↕”:sortDir===“asc”?“↑”:“↓”;
+            const isEditing = editingId !== null;
+            const toggleSort = useCallback(f => {
+                if (isEditing) return;
+                setSortField(prev => { if (prev === f) { setSortDir(d => d === "asc" ? "desc" : "asc"); return prev } setSortDir("asc"); return f })
+            }, [isEditing]);
+            const sIcon = f => sortField !== f ? "↕" : sortDir === "asc" ? "↑" : "↓";
 
-const sorted=useMemo(()=>[…records].sort((a,b)=>(sortDir===“asc”?1:-1)*cmpNum(a[sortField],b[sortField])),[records,sortField,sortDir]);
-const totalAmt=useMemo(()=>records.reduce((s,r)=>s+r.price*r.qty,0),[records]);
-const totalQty=useMemo(()=>records.reduce((s,r)=>s+r.qty,0),[records]);
-const canAdd=price!==””&&qty!==””&&parseInt(price,10)>0&&parseInt(qty,10)>0;
+            const sorted = useMemo(() => [...records].sort((a, b) => (sortDir === "asc" ? 1 : -1) * cmpNum(a[sortField], b[sortField])), [records, sortField, sortDir]);
+            const totalAmt = useMemo(() => records.reduce((s, r) => s + r.price * r.qty, 0), [records]);
+            const totalQty = useMemo(() => records.reduce((s, r) => s + r.qty, 0), [records]);
+            const canAdd = price !== "" && qty !== "" && parseInt(price, 10) > 0 && parseInt(qty, 10) > 0;
 
-if(loading)return h(“div”,{style:{display:“flex”,justifyContent:“center”,alignItems:“center”,height:“100vh”}},
-h(“div”,{style:{width:32,height:32,border:“3px solid #e2e8f0”,borderTopColor:”#2563eb”,borderRadius:“50%”,animation:“spin .7s linear infinite”}}));
+            if (loading) return h("div", { style: { display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" } },
+                h("div", { style: { width: 32, height: 32, border: "3px solid #e2e8f0", borderTopColor: "#2563eb", borderRadius: "50%", animation: "spin .7s linear infinite" } }));
 
-return h(“div”,{className:“container”},
-/* Header */
-h(“div”,{className:“header”},
-h(“div”,{className:“header-inner”},
-h(“div”,{className:“header-left”},
-h(“div”,{className:“icon-circle”},“📖”),
-h(“div”,null,
-h(“h1”,{className:“title”},“雑誌カウント”),
-h(“p”,{className:“subtitle”},“定番売価(税込) × 数量 記録アプリ”))),
-records.length>0&&(
-!showClearConfirm
-?h(“button”,{className:“clear-btn”,onClick:()=>setShowClearConfirm(true)},“全削除”)
-:h(“div”,{className:“clear-confirm”},
-h(“span”,null,“全削除？”),
-h(“button”,{className:“clear-yes”,onClick:handleClearAll},“はい”),
-h(“button”,{className:“clear-back”,onClick:()=>setShowClearConfirm(false)},“戻る”))))),
+            return h("div", { className: "container" },
+                /* Header */
+                h("div", { className: "header" },
+                    h("div", { className: "header-inner" },
+                        h("div", { className: "header-left" },
+                            h("div", { className: "icon-circle" }, "📖"),
+                            h("div", null,
+                                h("h1", { className: "title" }, "雑誌カウント"),
+                                h("p", { className: "subtitle" }, "定番売価(税込) × 数量 記録アプリ"))),
+                        records.length > 0 && (
+                            !showClearConfirm
+                                ? h("button", { className: "clear-btn", onClick: () => setShowClearConfirm(true) }, "全削除")
+                                : h("div", { className: "clear-confirm" },
+                                    h("span", null, "全削除？"),
+                                    h("button", { className: "clear-yes", onClick: handleClearAll }, "はい"),
+                                    h("button", { className: "clear-back", onClick: () => setShowClearConfirm(false) }, "戻る"))))),
 
-```
-/* Summary */
-h("div",{className:"summary"},
-  h("div",{className:"card card-total"},
-    h("span",{className:"card-label"},"合計金額"),
-    h("span",{className:"card-value"},yen(totalAmt))),
-  h("div",{className:"card card-default"},
-    h("span",{className:"card-label"},"総数量"),
-    h("span",{className:"card-value-dark"},totalQty+"冊")),
-  h("div",{className:"card card-default"},
-    h("span",{className:"card-label"},"品目数"),
-    h("span",{className:"card-value-dark"},records.length+"件"))),
+                /* Summary */
+                h("div", { className: "summary" },
+                    h("div", { className: "card card-total" },
+                        h("span", { className: "card-label" }, "合計金額"),
+                        h("span", { className: "card-value" }, yen(totalAmt))),
+                    h("div", { className: "card card-default" },
+                        h("span", { className: "card-label" }, "総数量"),
+                        h("span", { className: "card-value-dark" }, totalQty + "冊")),
+                    h("div", { className: "card card-default" },
+                        h("span", { className: "card-label" }, "品目数"),
+                        h("span", { className: "card-value-dark" }, records.length + "件"))),
 
-/* Input */
-h("div",{className:"input-section"},
-  h("div",{className:"input-row"},
-    h("div",{className:"input-group"},
-      h("label",{className:"input-label"},"定番売価(税込)"),
-      h("div",{className:"input-wrap"},
-        h("span",{className:"input-prefix"},"¥"),
-        h("input",{className:"input-price",type:"text",inputMode:"numeric",pattern:"[0-9]*",value:price,onChange:e=>setPrice(strip(e.target.value)),placeholder:"537"}))),
-    h("div",{className:"input-group"},
-      h("label",{className:"input-label"},"数量"),
-      h("input",{className:"input-qty",type:"text",inputMode:"numeric",pattern:"[0-9]*",value:qty,onChange:e=>setQty(strip(e.target.value)),placeholder:"2"})),
-    h("button",{className:"add-btn",disabled:!canAdd,onClick:handleAdd},"追加"))),
+                /* Input */
+                h("div", { className: "input-section" },
+                    h("div", { className: "input-row" },
+                        h("div", { className: "input-group" },
+                            h("label", { className: "input-label" }, "定番売価(税込)"),
+                            h("div", { className: "input-wrap" },
+                                h("span", { className: "input-prefix" }, "¥"),
+                                h("input", { className: "input-price", type: "text", inputMode: "numeric", pattern: "[0-9]*", value: price, onChange: e => setPrice(strip(e.target.value)), placeholder: "537" }))),
+                        h("div", { className: "input-group" },
+                            h("label", { className: "input-label" }, "数量"),
+                            h("input", { className: "input-qty", type: "text", inputMode: "numeric", pattern: "[0-9]*", value: qty, onChange: e => setQty(strip(e.target.value)), placeholder: "2" })),
+                        h("button", { className: "add-btn", disabled: !canAdd, onClick: handleAdd }, "追加"))),
 
-/* Table or Empty */
-records.length===0
-  ?h("div",{className:"empty"},h("div",{className:"empty-icon"},"📋"),h("p",{className:"empty-text"},"データがありません。上のフォームから追加してください。"))
-  :h("div",{className:"table-wrap"},
-    h("table",null,
-      h("thead",null,
-        h("tr",null,
-          h("th",{style:{width:50}},"No"),
-          h("th",{className:"right "+(isEditing?"disabled":"sortable"),onClick:()=>toggleSort("price")},"定番売価(税込) "+sIcon("price")),
-          h("th",{className:"right "+(isEditing?"disabled":"sortable"),onClick:()=>toggleSort("qty")},"数量 "+sIcon("qty")),
-          h("th",{className:"right"},"小計"),
-          h("th",{className:"center",style:{width:110}},"操作"))),
-      h("tbody",null,
-        sorted.map((r,i)=>h("tr",{key:r.id,className:i%2===0?"even":"odd"},
-          editingId===r.id
-            ?[
-              h("td",{key:"n",className:"muted"},i+1),
-              h("td",{key:"p"},h("input",{className:"edit-input",type:"text",inputMode:"numeric",pattern:"[0-9]*",value:editPrice,onChange:e=>setEditPrice(strip(e.target.value)),autoFocus:true})),
-              h("td",{key:"q"},h("input",{className:"edit-input edit-input-sm",type:"text",inputMode:"numeric",pattern:"[0-9]*",value:editQty,onChange:e=>setEditQty(strip(e.target.value))})),
-              h("td",{key:"s",className:"mono right"},yen((parseInt(editPrice,10)||0)*(parseInt(editQty,10)||0))),
-              h("td",{key:"a",className:"center"},
-                h("button",{className:"act-btn act-save",onClick:()=>saveEdit(r.id)},"✓"),
-                h("button",{className:"act-btn act-cancel ml-6",onClick:cancelEdit},"✕"))]
-            :[
-              h("td",{key:"n",className:"muted"},i+1),
-              h("td",{key:"p",className:"mono right"},yen(r.price)),
-              h("td",{key:"q",className:"mono right"},r.qty),
-              h("td",{key:"s",className:"mono right bold"},yen(r.price*r.qty)),
-              h("td",{key:"a",className:"center"},
-                h("button",{className:"act-btn act-edit",onClick:()=>startEdit(r)},"✎"),
-                confirmDeleteId===r.id
-                  ?[h("button",{key:"d",className:"act-btn act-delete-confirm ml-6",onClick:()=>handleDelete(r.id)},"削除"),
-                    h("button",{key:"b",className:"act-btn act-back ml-4",onClick:()=>setConfirmDeleteId(null)},"戻")]
-                  :h("button",{className:"act-btn act-delete ml-6",onClick:()=>setConfirmDeleteId(r.id)},"🗑"))]))),
-      h("tfoot",null,
-        h("tr",null,
-          h("td",{colSpan:2,style:{fontWeight:700,color:"var(--slate)"}},"合計"),
-          h("td",{className:"mono right",style:{fontWeight:700}},totalQty),
-          h("td",{className:"mono right total-value"},yen(totalAmt)),
-          h("td",null)))))
-```
+                /* Table or Empty */
+                records.length === 0
+                    ? h("div", { className: "empty" }, h("div", { className: "empty-icon" }, "📋"), h("p", { className: "empty-text" }, "データがありません。上のフォームから追加してください。"))
+                    : h("div", { className: "table-wrap" },
+                        h("table", null,
+                            h("thead", null,
+                                h("tr", null,
+                                    h("th", { style: { width: 50 } }, "No"),
+                                    h("th", { className: "right " + (isEditing ? "disabled" : "sortable"), onClick: () => toggleSort("price") }, "定番売価(税込) " + sIcon("price")),
+                                    h("th", { className: "right " + (isEditing ? "disabled" : "sortable"), onClick: () => toggleSort("qty") }, "数量 " + sIcon("qty")),
+                                    h("th", { className: "right" }, "小計"),
+                                    h("th", { className: "center", style: { width: 110 } }, "操作"))),
+                            h("tbody", null,
+                                sorted.map((r, i) => h("tr", { key: r.id, className: i % 2 === 0 ? "even" : "odd" },
+                                    editingId === r.id
+                                        ? [
+                                            h("td", { key: "n", className: "muted" }, i + 1),
+                                            h("td", { key: "p" }, h("input", { className: "edit-input", type: "text", inputMode: "numeric", pattern: "[0-9]*", value: editPrice, onChange: e => setEditPrice(strip(e.target.value)), autoFocus: true })),
+                                            h("td", { key: "q" }, h("input", { className: "edit-input edit-input-sm", type: "text", inputMode: "numeric", pattern: "[0-9]*", value: editQty, onChange: e => setEditQty(strip(e.target.value)) })),
+                                            h("td", { key: "s", className: "mono right" }, yen((parseInt(editPrice, 10) || 0) * (parseInt(editQty, 10) || 0))),
+                                            h("td", { key: "a", className: "center" },
+                                                h("button", { className: "act-btn act-save", onClick: () => saveEdit(r.id) }, "✓"),
+                                                h("button", { className: "act-btn act-cancel ml-6", onClick: cancelEdit }, "✕"))]
+                                        : [
+                                            h("td", { key: "n", className: "muted" }, i + 1),
+                                            h("td", { key: "p", className: "mono right" }, yen(r.price)),
+                                            h("td", { key: "q", className: "mono right" }, r.qty),
+                                            h("td", { key: "s", className: "mono right bold" }, yen(r.price * r.qty)),
+                                            h("td", { key: "a", className: "center" },
+                                                h("button", { className: "act-btn act-edit", onClick: () => startEdit(r) }, "✎"),
+                                                confirmDeleteId === r.id
+                                                    ? [h("button", { key: "d", className: "act-btn act-delete-confirm ml-6", onClick: () => handleDelete(r.id) }, "削除"),
+                                                    h("button", { key: "b", className: "act-btn act-back ml-4", onClick: () => setConfirmDeleteId(null) }, "戻")]
+                                                    : h("button", { className: "act-btn act-delete ml-6", onClick: () => setConfirmDeleteId(r.id) }, "🗑"))]))),
+                            h("tfoot", null,
+                                h("tr", null,
+                                    h("td", { colSpan: 2, style: { fontWeight: 700, color: "var(--slate)" } }, "合計"),
+                                    h("td", { className: "mono right", style: { fontWeight: 700 } }, totalQty),
+                                    h("td", { className: "mono right total-value" }, yen(totalAmt)),
+                                    h("td", null)))))
+            )
+        }
 
-)
-}
-
-ReactDOM.createRoot(document.getElementById(“root”)).render(h(App));
-</script>
-
+        ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+    </script>
 </body>
 </html>
